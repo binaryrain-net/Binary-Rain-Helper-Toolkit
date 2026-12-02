@@ -6,11 +6,11 @@ readme = "README.md"
 authors = [{ name = "Binary Rain" }, { name = "Marcel T.O" }]
 requires-python = ">=3.12"
 dependencies = [
-    "azure-functions>=1.25.0",
-    "azure-identity>=1.26.0",
-    "azure-keyvault-secrets>=4.11.3",
+    "azure-functions>=1.26.0",
+    "azure-identity>=1.27.1",
+    "azure-keyvault-secrets>=4.12.0",
     "azure-mgmt-datafactory>=10.0.0",
-    "azure-storage-blob>=12.31.0",
+    "azure-storage-blob>=12.31.1",
 ]
 
 keywords = ["binary rain", "common", "help", "functions", "azure"]
