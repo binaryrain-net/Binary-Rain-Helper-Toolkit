@@ -80,6 +80,19 @@ display(widget)  # Any IPython widget or object
 
 In Jupyter it renders through IPython. Without IPython it prints to the console.
 
+`spark.table(...)` returns a Spark DataFrame, not a pandas DataFrame. If a notebook
+data viewer raises `ValueError: DataFrame constructor not properly called!`, use the
+local `display` function above or convert a bounded sample before opening it in the
+viewer:
+
+```python
+customers = spark.table("lh_gold.dbo.customers")
+customers_preview = customers.limit(1000).toPandas()
+```
+
+Open `customers_preview` in the viewer. `toPandas()` collects rows on the driver, so
+avoid converting a full table that may not fit in memory.
+
 ## Notebook credentials
 
 Import the local `notebookutils` in your notebook's `local-dev` cell. This replaces the
