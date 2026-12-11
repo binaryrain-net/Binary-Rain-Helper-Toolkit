@@ -1,6 +1,6 @@
 [project]
 name = "binaryrain-helper-cloud-dataverse"
-version = "1.0.7"
+version = "1.0.8"
 description = "Aims to simplify and help with connecting to and using Microsoft Dataverse."
 readme = "README.md"
 authors = [{ name = "Binary Rain" }, { name = "Marcel T.O" }]
