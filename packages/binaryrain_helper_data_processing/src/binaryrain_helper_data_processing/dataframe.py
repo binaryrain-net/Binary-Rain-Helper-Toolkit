@@ -37,16 +37,43 @@ class FileFormat(Enum):
     EXCEL = 5
 
 
+def _create_dataframe_from_records(
+    file_contents: list | tuple,
+    file_format_options: dict | None = None,
+) -> pd.DataFrame:
+    """
+    Create a dataframe from records the way ``DataFrame.from_dict`` did for non-dict data.
+
+    :param list | tuple file_contents:
+        The records to load, for example a list of dicts.
+    :param dict | None file_format_options:
+        The ``from_dict`` options. Default is None.
+
+    :returns pandas.DataFrame:
+        The dataframe created from the records.
+    exception : ValueError
+        If the options are not valid for record data.
+    """
+    options = dict(file_format_options or {})
+    orient = str(options.pop("orient", "columns")).lower()
+    if orient != "columns":
+        raise ValueError(f"orient='{orient}' requires dict input, got {type(file_contents)}")
+    if "columns" in options:
+        raise ValueError("cannot use columns parameter with orient='columns'")
+    return pd.DataFrame(file_contents, **options)
+
+
 def create_dataframe(
-    file_contents: bytes | dict,
+    file_contents: bytes | dict | list,
     file_format: FileFormat,
     file_format_options: dict | None = None,
 ) -> pd.DataFrame:
     """
     Create a dataframe from the file contents.
 
-    :param bytes | dict file_contents:
-        The contents of the file to be loaded.
+    :param bytes | dict | list file_contents:
+        The contents of the file to be loaded. The ``dict`` format also accepts a list of
+        records.
     :param FileFormat file_format:
         The format of the file to be loaded.
         Currently supported: `csv`, `dict`, `parquet`, `json`, `excel`.
@@ -67,7 +94,10 @@ def create_dataframe(
                     dataframe = pd.read_csv(io.BytesIO(file_contents), **file_format_options)
 
             case FileFormat.DICT:
-                if file_format_options is None:
+                # pandas 3.1 deprecates passing non-dict data to from_dict.
+                if isinstance(file_contents, (list, tuple)):
+                    dataframe = _create_dataframe_from_records(file_contents, file_format_options)
+                elif file_format_options is None:
                     dataframe = pd.DataFrame.from_dict(file_contents)
                 else:
                     dataframe = pd.DataFrame.from_dict(file_contents, **file_format_options)

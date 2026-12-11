@@ -95,6 +95,13 @@ class TestCreateDataframeDICT:
         assert df_test.shape == (2, 3)
         assert df_test.iloc[0]["name"] == "Alice"
 
+    def test_dict_records_with_index_orient_raises(self):
+        """Test that record lists reject orientations that require dict keys."""
+        with pytest.raises(ValueError, match="requires dict input"):
+            create_dataframe(
+                [{"name": "Alice"}], FileFormat.DICT, file_format_options={"orient": "index"}
+            )
+
     def test_dict_empty(self):
         """Test dict with empty data."""
         dict_data = {}
