@@ -4,7 +4,7 @@ requires-python = ">=3.12"
 
 [[package]]
 name = "binaryrain-helper-cloud-dataverse"
-version = "1.0.8"
+version = "1.0.9"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },

@@ -1,14 +1,14 @@
 [project]
 name = "binaryrain-helper-data-processing"
-version = "1.1.4"
+version = "1.1.5"
 description = "Aims to simplify and help with commonly used functions in the data processing areas."
 readme = "README.md"
 authors = [{ name = "Binary Rain" }, { name = "Marcel T.O" }]
 requires-python = ">=3.12"
 dependencies = [
     "openpyxl>=3.1.5",
-    "pandas>=3.0.6",
-    "pyarrow>=26.0.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
 ]
 
 keywords = [

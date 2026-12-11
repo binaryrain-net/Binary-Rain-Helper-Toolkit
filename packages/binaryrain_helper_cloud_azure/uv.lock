@@ -126,7 +126,7 @@ wheels = [
 
 [[package]]
 name = "binaryrain-helper-cloud-azure"
-version = "1.0.15"
+version = "1.0.16"
 source = { editable = "." }
 dependencies = [
     { name = "azure-functions", version = "1.26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },

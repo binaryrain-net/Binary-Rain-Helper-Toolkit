@@ -134,7 +134,7 @@ wheels = [
 
 [[package]]
 name = "binaryrain-fabric-local-pyspark"
-version = "0.1.12"
+version = "0.1.13"
 source = { editable = "." }
 dependencies = [
     { name = "azure-identity" },
