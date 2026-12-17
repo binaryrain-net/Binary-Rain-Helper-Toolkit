@@ -1,6 +1,6 @@
 [project]
 name = "binaryrain-fabric-local-pyspark"
-version = "0.1.13"
+version = "0.1.14"
 description = "This tool can be used for local fabric development by providing a local caching layer to reduce capacity usage."
 readme = "README.md"
 authors = [{ name = "Binary Rain" }, { name = "Marcel T.O" }]
@@ -12,7 +12,7 @@ dependencies = [
     "deltalake>=1.7.0",
     "pandas<3.0.0",
     "pyarrow>=26.0.1",
-    "pycryptodome>=4.7.0",
+    "pycryptodome>=4.8.0",
     "pyodbc>=5.5.0",
     "pyspark>=4.3.0",
     "python-dotenv>=1.2.4",

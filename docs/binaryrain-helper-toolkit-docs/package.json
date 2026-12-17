@@ -1,7 +1,7 @@
 {
   "name": "binaryrain-helper-toolkit-docs",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -10,10 +10,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/starlight": "^0.43.3",
     "@astrojs/starlight-tailwind": "^5.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.0",
+    "astro": "^7.5.2",
     "devalue": "^6.0.4",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
