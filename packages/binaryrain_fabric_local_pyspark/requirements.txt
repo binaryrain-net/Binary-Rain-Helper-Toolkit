@@ -6,6 +6,6 @@ pyarrow
 pyspark
 pycryptodome
 sqlalchemy
-pandas<3.0.0
+pandas<4.0.0
 python-dotenv
 pyodbc
